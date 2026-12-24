@@ -1,0 +1,16 @@
+[package]
+name = "acord-cordial-runner"
+version = "0.1.0"
+edition = "2024"
+description = "Runs one benchmark program, in Cordial or as Rust on the cordial edition"
+license-file = "../../LICENCE"
+publish = false
+
+[[bin]]
+name = "run-cordial"
+path = "src/main.rs"
+
+[dependencies]
+acord-natives-cordial = { path = "../../natives-cordial" }
+acord-natives-generic-cordial = { path = "../../natives-generic-cordial" }
+acord-programs = { path = "../programs" }

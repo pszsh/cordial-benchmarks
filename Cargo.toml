@@ -1,0 +1,17 @@
+[package]
+name = "acord-benchmarks"
+version = "0.1.0"
+edition = "2024"
+description = "Every benchmark program and every version of it, for every bench to run"
+license-file = "LICENCE"
+publish = false
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+acord-natives = { path = "natives" }
+acord-natives-generic = { path = "natives-generic" }
+
+[build-dependencies]
+cc = "1"

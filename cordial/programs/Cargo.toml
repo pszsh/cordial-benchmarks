@@ -1,0 +1,10 @@
+[package]
+name = "acord-programs"
+version = "0.1.0"
+edition = "cordial"
+description = "Every benchmark program written in Cordial"
+license-file = "../../LICENCE"
+publish = false
+
+[lib]
+crate-type = ["rlib"]

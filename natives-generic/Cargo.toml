@@ -1,0 +1,11 @@
+[package]
+name = "acord-natives-generic"
+version = "0.1.0"
+edition = "2024"
+description = "The Rust version of every benchmark program, written generic over its number type"
+license-file = "../LICENCE"
+publish = false
+build = "../natives/build.rs"
+
+[lib]
+crate-type = ["rlib"]

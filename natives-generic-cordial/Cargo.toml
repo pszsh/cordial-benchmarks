@@ -1,0 +1,12 @@
+[package]
+name = "acord-natives-generic-cordial"
+version = "0.1.0"
+edition = "cordial"
+description = "The generic Rust version of every benchmark program, built by spore on the cordial edition"
+license-file = "../LICENCE"
+publish = false
+build = "../run/as_rust.rs"
+
+[lib]
+path = "../run/ports.rs"
+crate-type = ["rlib"]
