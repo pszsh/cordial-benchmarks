@@ -1,0 +1,22 @@
+binarytrees on its own, instructions over the lowest, and how many runs gave each.
+Made with stock nightly-2026-12-19 and with Cordial's compiler, from the same source.
+
+30 runs each
+                          stock           stock, 40 KB of data added   cordial
+as usual                  1.00: 30        1.00: 30                     1.00: 7, 1.02: 20, 1.03: 3
+address fixed             1.02: 30        1.02: 30                     1.04: 30
+older allocator           1.00: 30        1.00: 30                     1.00: 6, 1.02: 24
+older, address fixed      1.02: 30        1.02: 29, 1.03: 1            1.04: 30
+
+The program that fixes the address adds about 2% of its own to every count.
+
+24 runs each, the program's code shifted by some bytes
+bytes     stock                              cordial
+0         1.00: 9,  1.02: 15                 1.00: 21, 1.01: 3
+4096      1.00: 10, 1.02: 14                 1.00: 14, 1.02: 9, 1.03: 1
+8192      1.00: 24                           1.00: 19, 1.02: 4, 1.03: 1
+12288     1.00: 23, 1.01: 1                  1.00: 24
+16384     1.00: 15, 1.02: 8, 1.03: 1         1.00: 5, 1.02: 18, 1.03: 1
+24576     1.02: 24                           1.00: 24
+40960     1.00: 23, 1.01: 1                  1.00: 15, 1.02: 9
+65536     1.00: 6, 1.02: 18                  1.00: 23, 1.01: 1

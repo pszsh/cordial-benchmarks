@@ -1,0 +1,7 @@
+date           2026-12-24
+machine        Mac16,1, Apple M4, 10 cores, 16 GB
+macOS          27.2.1 (26B131)
+cargo's rustc  1.103.0-nightly (f80689d74 2026-12-18) LLVM 23.1.8
+spore's rustc  1.103.0-dev LLVM 23.1.8, forked from rust-lang/rust f80689d74
+readings.csv   every program in every column, 1 and 3 repeats, 5 readings of each, 4 at a time
+tables/        what the suite printed: after one reading of each, and keeping the lowest of five

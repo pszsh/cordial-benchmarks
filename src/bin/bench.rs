@@ -5,6 +5,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use acord_benchmarks::{PROGRAMS, Program, Truth, program, same};
 
 const WORKERS: usize = 4;
+const READINGS: usize = 5;
 
 #[derive(Clone, Copy)]
 enum Runner {
@@ -81,9 +82,16 @@ impl Runners {
     }
 
     fn measure(&self, column: &Column, program: &Program, truth: &[u8]) -> Result<u64, String> {
-        let once = self.run(column, program, 1)?;
-        let thrice = self.run(column, program, 3)?;
-        for run in [&once, &thrice] {
+        let once = self.lowest(column, program, 1, truth)?;
+        let thrice = self.lowest(column, program, 3, truth)?;
+        Ok(thrice.saturating_sub(once) / 2)
+    }
+
+    /// the lowest of several counts, since the address macOS loads a program at adds to some
+    fn lowest(&self, column: &Column, program: &Program, repeat: usize, truth: &[u8]) -> Result<u64, String> {
+        let mut lowest = u64::MAX;
+        for _ in 0..READINGS {
+            let run = self.run(column, program, repeat)?;
             if !same(program.compare, &run.output, truth) {
                 return Err(format!(
                     "wrong answer: {}, not {}",
@@ -91,8 +99,9 @@ impl Runners {
                     acord_benchmarks::summary(truth)
                 ));
             }
+            lowest = lowest.min(run.instructions);
         }
-        Ok(thrice.instructions.saturating_sub(once.instructions) / 2)
+        Ok(lowest)
     }
 }
 
